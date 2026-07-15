@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Jardim França</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-wrap">
+      <a class="logo" href="index.html">Jardim <span>França</span></a>
+      <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="index.html">Home</a>
+        <a href="about.html">Sobre</a>
+        <a href="spaces.html">Espaços</a>
+        <a href="services.html">Serviços</a>
+        <a href="gallery.html">Galeria</a>
+        <a href="booking.html">Reservas</a>
+        <a href="contact.html">Contactos</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <p class="eyebrow">Conta</p>
+        <h1>Entrar na conta</h1>
+        <p>Inicia sessão para fazer reservas. Se ainda não tens conta, podes criar uma conta de cliente.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container auth-layout">
+        <aside class="auth-demo">
+          <h2>Acesso administrativo</h2>
+          <p>Área reservada à equipa do Jardim França para acompanhar pedidos, estados de reserva e disponibilidade.</p>
+          <div class="summary-line">
+            <span>Clientes</span>
+            <strong>Reservas e estado dos pedidos</strong>
+          </div>
+          <div class="summary-line">
+            <span>Equipa</span>
+            <strong>Gestão de calendário e disponibilidade</strong>
+          </div>
+        </aside>
+
+        <div class="auth-stack">
+          <section id="accountPanel" class="account-panel">
+            <h2>Sessão ativa</h2>
+            <div class="summary-line">
+              <span>Nome</span>
+              <strong class="account-name">-</strong>
+            </div>
+            <div class="summary-line">
+              <span>Email</span>
+              <strong class="account-email">-</strong>
+            </div>
+            <div class="summary-line">
+              <span>Tipo</span>
+              <strong class="account-role">-</strong>
+            </div>
+            <button class="btn secondary account-logout" type="button">Sair</button>
+          </section>
+
+          <section id="loginPanel" class="auth-panel">
+            <h2>Login</h2>
+            <p class="lead">Acede a uma conta existente.</p>
+            <form id="loginForm" class="auth-form">
+              <label>Email
+                <input name="loginEmail" type="email" required maxlength="160" placeholder="email@exemplo.com" autocomplete="email">
+              </label>
+              <label>Password
+                <input name="loginPassword" type="password" required minlength="6" maxlength="72" placeholder="A tua password" autocomplete="current-password">
+              </label>
+              <button class="btn" type="submit">Entrar</button>
+              <p id="loginFeedback" class="form-feedback" role="status"></p>
+            </form>
+            <div class="auth-switch">
+              <p>Ainda não tem conta no nosso site?</p>
+              <a class="btn secondary" href="register.html">Faça o seu registo aqui</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer simple">
+    <div class="container">
+      <p>© 2026 Jardim França</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+
+
+
+
+
+

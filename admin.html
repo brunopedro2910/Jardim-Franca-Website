@@ -1,0 +1,190 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Jardim França</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-admin-only="true">
+  <header class="navbar">
+    <div class="container nav-wrap">
+      <a class="logo" href="index.html">Jardim <span>França</span></a>
+      <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="index.html">Home</a>
+        <a href="about.html">Sobre</a>
+        <a href="spaces.html">Espaços</a>
+        <a href="services.html">Serviços</a>
+        <a href="gallery.html">Galeria</a>
+        <a href="booking.html">Reservas</a>
+        <a href="contact.html">Contactos</a>
+        <a href="admin.html" class="active">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <p class="eyebrow">Painel administrativo</p>
+        <h1>Gestão simples de pedidos</h1>
+        <p>Acompanha pedidos, estados de reserva, estatísticas e disponibilidade do calendário.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="admin-stats">
+          <article class="feature">
+            <strong id="totalBookings">0</strong>
+            <span>pedidos</span>
+          </article>
+          <article class="feature">
+            <strong id="pendingBookings">0</strong>
+            <span>em análise</span>
+          </article>
+          <article class="feature">
+            <strong id="confirmedBookings">0</strong>
+            <span>confirmados</span>
+          </article>
+          <article class="feature">
+            <strong id="guestAverage">0</strong>
+            <span>média convidados</span>
+          </article>
+        </div>
+
+        <div class="admin-toolbar">
+          <h2 id="bookingsHeading">Pedidos recentes</h2>
+          <div class="toolbar-actions">
+            <button id="exportBookings" class="btn secondary" type="button">Exportar CSV</button>
+            <button id="clearDemoData" class="btn secondary" type="button">Limpar pedidos</button>
+          </div>
+        </div>
+
+        <div class="admin-filters">
+          <label>Pesquisar
+            <input id="adminSearch" maxlength="80" placeholder="Nome, email ou evento">
+          </label>
+          <label>Estado
+            <select id="adminStatusFilter">
+              <option value="">Todos</option>
+              <option value="pending">Em análise</option>
+              <option value="confirmed">Confirmado</option>
+              <option value="deposit_paid">Sinal pago</option>
+              <option value="cancelled">Cancelado</option>
+            </select>
+          </label>
+          <label>Tipo de evento
+            <input id="adminEventFilter" maxlength="80" placeholder="Ex: Casamento">
+          </label>
+          <label>Mês
+            <input id="adminMonthFilter" type="month">
+          </label>
+        </div>
+
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Cliente</th>
+                <th>Evento</th>
+                <th>Data</th>
+                <th>Convidados</th>
+                <th>Pacote</th>
+                <th>Estado</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="bookingRows"></tbody>
+          </table>
+        </div>
+
+        <section class="admin-calendar-panel">
+          <div class="admin-toolbar">
+            <h2 id="calendarHeading">Calendário de disponibilidade</h2>
+            <div class="calendar-controls">
+              <button id="prevMonth" class="btn secondary" type="button">Anterior</button>
+              <strong id="calendarTitle">Calendário</strong>
+              <button id="nextMonth" class="btn secondary" type="button">Seguinte</button>
+            </div>
+          </div>
+          <p class="lead">Clique numa data livre para bloquear manualmente, ou numa data bloqueada para libertar em caso de cancelamento/alteração.</p>
+          <div id="availabilityCalendar" class="calendar-grid"></div>
+        </section>
+
+        <section class="admin-messages-panel">
+          <div class="admin-toolbar">
+            <h2 id="messagesHeading">Mensagens de contacto</h2>
+            <button id="refreshMessages" class="btn secondary" type="button">Atualizar</button>
+          </div>
+          <div id="contactMessages" class="message-list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="bookingEditor" class="modal-shell" aria-hidden="true">
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="bookingEditorTitle">
+      <div class="admin-toolbar">
+        <h2 id="bookingEditorTitle">Editar reserva</h2>
+        <button id="closeBookingEditor" class="mini-action" type="button">Fechar</button>
+      </div>
+      <form id="bookingEditForm" class="form-grid">
+        <input name="bookingId" type="hidden">
+        <label>Nome completo
+          <input name="editName" required minlength="2" maxlength="80" pattern="[A-Za-zÀ-ſ\s'.-]{2,80}">
+        </label>
+        <label>Email
+          <input name="editEmail" type="email" required maxlength="160">
+        </label>
+        <label>Telefone
+          <input name="editPhone" type="tel" required maxlength="16" pattern="\+?[1-9][0-9]{6,14}">
+        </label>
+        <label>Data do evento
+          <input name="editEventDate" type="date" required>
+        </label>
+        <label>Tipo de evento
+          <input name="editEventType" required minlength="3" maxlength="80">
+        </label>
+        <label>Número de convidados
+          <input name="editGuests" type="number" min="150" max="600" step="1" required inputmode="numeric">
+        </label>
+        <label>Pacote
+          <select name="editPackage" required></select>
+        </label>
+        <label>Estado
+          <select name="editStatus" required>
+            <option value="pending">Em análise</option>
+            <option value="confirmed">Confirmado</option>
+            <option value="deposit_paid">Sinal pago</option>
+            <option value="cancelled">Cancelado</option>
+          </select>
+        </label>
+        <label class="full">Mensagem do cliente
+          <textarea name="editMessage" rows="4" maxlength="1000"></textarea>
+        </label>
+        <label class="full">Notas internas
+          <textarea name="editAdminNotes" rows="4" maxlength="800" placeholder="Notas visíveis apenas no painel administrativo"></textarea>
+        </label>
+        <div class="full form-actions">
+          <button class="btn" type="submit">Guardar alterações</button>
+          <p id="bookingEditFeedback" class="form-feedback" role="status"></p>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <footer class="footer simple">
+    <div class="container">
+      <p>© 2026 Jardim França</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+
+
+
+

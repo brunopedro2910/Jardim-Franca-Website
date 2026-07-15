@@ -1,0 +1,53 @@
+CREATE DATABASE IF NOT EXISTS jardim_franca
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+USE jardim_franca;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(120) NOT NULL,
+  email VARCHAR(160) NOT NULL UNIQUE,
+  phone VARCHAR(30) NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('client', 'admin') NOT NULL DEFAULT 'client',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS bookings (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NULL,
+  full_name VARCHAR(120) NOT NULL,
+  email VARCHAR(160) NOT NULL,
+  phone VARCHAR(30) NOT NULL,
+  event_date DATE NOT NULL,
+  event_type VARCHAR(80) NOT NULL,
+  guests INT NOT NULL,
+  package_key VARCHAR(80) NOT NULL,
+  package_label VARCHAR(180) NOT NULL,
+  total_aoa DECIMAL(12,2) NOT NULL,
+  status ENUM('pending', 'confirmed', 'deposit_paid', 'cancelled') NOT NULL DEFAULT 'pending',
+  notes TEXT NULL,
+  admin_notes TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS availability_blocks (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  block_date DATE NOT NULL UNIQUE,
+  reason VARCHAR(180) NULL,
+  created_by INT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS contact_messages (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(120) NOT NULL,
+  email VARCHAR(160) NOT NULL,
+  subject VARCHAR(160) NOT NULL,
+  message TEXT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

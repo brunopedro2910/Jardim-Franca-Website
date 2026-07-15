@@ -1,0 +1,143 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservas | Jardim França</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-wrap">
+      <a class="logo" href="index.html">Jardim <span>França</span></a>
+      <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="index.html">Home</a>
+        <a href="about.html">Sobre</a>
+        <a href="spaces.html">Espaços</a>
+        <a href="services.html">Serviços</a>
+        <a href="gallery.html">Galeria</a>
+        <a href="booking.html" class="active">Reservas</a>
+        <a href="contact.html">Contactos</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <p class="eyebrow">Reserva e orçamento</p>
+        <h1>Envia os dados do evento</h1>
+        <p>Preenche os dados principais do evento para a equipa confirmar disponibilidade e detalhes do orçamento.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container booking-layout">
+        <form id="bookingForm" class="form-box">
+          <div class="form-grid">
+            <label>Nome completo
+              <input id="name" name="name" required minlength="2" maxlength="80" pattern="[A-Za-zÀ-ſ\s'.-]{2,80}" placeholder="Ex: Pedro Silva" autocomplete="name">
+            </label>
+            <label>Email
+              <input id="email" name="email" type="email" required maxlength="160" placeholder="email@exemplo.com" autocomplete="email">
+            </label>
+            <label>Telefone
+              <input id="phone" name="phone" type="tel" required maxlength="16" pattern="\+?[1-9][0-9]{6,14}" placeholder="+244959005236" autocomplete="tel">
+            </label>
+            <label>Data do evento
+              <input id="eventDate" name="eventDate" type="date" required>
+            </label>
+            <label>Tipo de evento
+              <select id="eventType" name="eventType" required>
+                <option value="">Selecionar</option>
+                <option>Casamento</option>
+                <option>Aniversário</option>
+                <option>Batizado</option>
+                <option>Evento empresarial</option>
+                <option>Pedido de noivado</option>
+                <option>Outro</option>
+              </select>
+            </label>
+            <label>Número de convidados
+              <input id="guests" name="guests" type="number" min="150" max="600" step="1" required inputmode="numeric" placeholder="Ex: 150">
+            </label>
+            <label class="full">Pacote pretendido
+              <select id="package" name="package" required>
+                <option value="">Selecionar</option>
+                <option>150 pessoas + 20 oferta - 1 275 000 Kz</option>
+                <option>200 pessoas + 25 oferta - 1 700 000 Kz</option>
+                <option>250 pessoas + 30 oferta - 2 125 000 Kz</option>
+                <option>300 pessoas + 35 oferta - 2 550 000 Kz</option>
+                <option>400 pessoas + 40 oferta - 3 400 000 Kz</option>
+                <option>500 pessoas - 4 250 000 Kz</option>
+                <option>Orçamento personalizado</option>
+              </select>
+            </label>
+            <fieldset class="full service-options">
+              <legend>Serviços extra</legend>
+              <label><input type="checkbox" name="extras" value="Decoração"> Decoração</label>
+              <label><input type="checkbox" name="extras" value="Catering"> Catering</label>
+              <label><input type="checkbox" name="extras" value="Som e iluminação"> Som e iluminação</label>
+              <label><input type="checkbox" name="extras" value="Quartos"> Quartos</label>
+            </fieldset>
+            <label class="full">Mensagem
+              <textarea id="message" name="message" rows="5" maxlength="1000" placeholder="Escreve detalhes importantes sobre o evento..."></textarea>
+            </label>
+            <label class="full rules-check">
+              <input id="rulesAccepted" name="rulesAccepted" type="checkbox" required>
+              <span>Li e aceito as regras: sinal de 50%, pagamento final até 30 dias antes, alteração de data com acréscimo de 20% e sinal sem reembolso em caso de cancelamento.</span>
+            </label>
+            <div class="full form-actions">
+              <button class="btn" type="submit">Enviar pedido</button>
+              <p id="formFeedback" class="form-feedback" role="status"></p>
+            </div>
+          </div>
+        </form>
+
+        <aside class="booking-aside">
+          <h2>Resumo da reserva</h2>
+          <p>A reserva só fica válida com o pagamento de 50% do pacote escolhido.</p>
+          <div class="summary-line">
+            <span>Sinal obrigatório</span>
+            <strong>50% do valor</strong>
+          </div>
+          <div class="summary-line">
+            <span>Pagamento final</span>
+            <strong>Até 30 dias antes do evento</strong>
+          </div>
+          <div class="summary-line">
+            <span>Alteração de data</span>
+            <strong>Acréscimo de 20%</strong>
+          </div>
+          <div class="summary-line">
+            <span>Cancelamento</span>
+            <strong>Sem reembolso do sinal</strong>
+          </div>
+          <div class="summary-line">
+            <span>Horário do evento</span>
+            <strong>08:00 às 05:00 do dia seguinte</strong>
+          </div>
+          <a class="text-link" href="admin.html">Ver painel admin</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer simple">
+    <div class="container">
+      <p>© 2026 Jardim França</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+

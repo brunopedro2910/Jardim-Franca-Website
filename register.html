@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registo | Jardim França</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-wrap">
+      <a class="logo" href="index.html">Jardim <span>França</span></a>
+      <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="index.html">Home</a>
+        <a href="about.html">Sobre</a>
+        <a href="spaces.html">Espaços</a>
+        <a href="services.html">Serviços</a>
+        <a href="gallery.html">Galeria</a>
+        <a href="booking.html">Reservas</a>
+        <a href="contact.html">Contactos</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <p class="eyebrow">Registo</p>
+        <h1>Criar conta de cliente</h1>
+        <p>Cria uma conta para poderes iniciar sessão e fazer pedidos de reserva no Jardim França.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container auth-layout single">
+        <section id="registerPanel" class="auth-panel">
+          <h2>Registar</h2>
+          <p class="lead">Guarda os teus dados para depois efetuares login e fazeres a reserva.</p>
+          <form id="registerForm" class="auth-form">
+            <label>Nome completo
+              <input name="registerName" required minlength="2" maxlength="80" pattern="[A-Za-zÀ-ſ\s'.-]{2,80}" placeholder="Ex: Pedro Silva" autocomplete="name">
+            </label>
+            <label>Email
+              <input name="registerEmail" type="email" required maxlength="160" placeholder="nome@gmail.com" autocomplete="email">
+            </label>
+            <label>Telefone
+              <input name="registerPhone" type="tel" required maxlength="16" pattern="\+?[1-9][0-9]{6,14}" placeholder="+244959005236" autocomplete="tel">
+            </label>
+            <label>Password
+              <input name="registerPassword" type="password" required minlength="6" maxlength="72" placeholder="Mínimo 6 caracteres" autocomplete="new-password">
+            </label>
+            <button class="btn" type="submit">Criar conta</button>
+            <p id="registerFeedback" class="form-feedback" role="status"></p>
+          </form>
+          <div class="auth-switch">
+            <p>Já tem conta?</p>
+            <a class="btn secondary" href="auth.html">Entrar aqui</a>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer simple">
+    <div class="container">
+      <p>© 2026 Jardim França</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contactos | Jardim França</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-wrap">
+      <a class="logo" href="index.html">Jardim <span>França</span></a>
+      <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="index.html">Home</a>
+        <a href="about.html">Sobre</a>
+        <a href="spaces.html">Espaços</a>
+        <a href="services.html">Serviços</a>
+        <a href="gallery.html">Galeria</a>
+        <a href="booking.html">Reservas</a>
+        <a href="contact.html" class="active">Contactos</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <p class="eyebrow">Contactos</p>
+        <h1>Fala connosco</h1>
+        <p>Contacta a equipa para esclarecer dúvidas, confirmar disponibilidade ou marcar uma visita ao espaço.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-layout">
+        <div class="contact-panel">
+          <h2>Informações</h2>
+          <div class="contact-item">
+            <span>Telefone</span>
+            <strong>+244 921 789 560 / +244 959 005 236</strong>
+          </div>
+          <div class="contact-item">
+            <span>Email</span>
+            <strong>salaodefestasjardinfranca@gmail.com</strong>
+          </div>
+          <div class="contact-item">
+            <span>Morada</span>
+            <strong>Rua 17 de Setembro, Bairro da Nova Urbanização, Município de Cacuaco, Luanda, Angola</strong>
+            <a class="map-inline-link" href="https://maps.app.goo.gl/UwHzdMqRd1ahSAD28" target="_blank" rel="noreferrer">Ver no Google Maps</a>
+          </div>
+          <div class="contact-item">
+            <span>Horário</span>
+            <strong>Segunda a sábado, 08:30 - 15:30</strong>
+          </div>
+          <a class="btn whatsapp" href="https://wa.me/244959005236" target="_blank" rel="noreferrer">Contactar por WhatsApp</a>
+        </div>
+
+        <form id="contactForm" class="form-box">
+          <div class="form-grid">
+            <label class="full">Nome
+              <input name="contactName" required minlength="2" maxlength="80" pattern="[A-Za-zÀ-ſ\s'.-]{2,80}" placeholder="O teu nome" autocomplete="name">
+            </label>
+            <label class="full">Email
+              <input name="contactEmail" type="email" required maxlength="160" placeholder="O teu email" autocomplete="email">
+            </label>
+            <label class="full">Assunto
+              <input name="subject" required minlength="3" maxlength="100" placeholder="Ex: Pedido de informação">
+            </label>
+            <label class="full">Mensagem
+              <textarea name="contactMessage" rows="5" required minlength="10" maxlength="1000"></textarea>
+            </label>
+            <div class="full form-actions">
+              <button class="btn" type="submit">Enviar mensagem</button>
+              <p id="contactFeedback" class="form-feedback" role="status"></p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="map-band">
+      <div class="container map-placeholder">
+        <p>Mapa/localização</p>
+        <strong>Rua 17 de Setembro, Bairro da Nova Urbanização, Município de Cacuaco, Luanda, Angola.</strong>
+        <div class="map-actions">
+          <a class="btn secondary light map-link" href="https://maps.app.goo.gl/UwHzdMqRd1ahSAD28" target="_blank" rel="noreferrer">Abrir localização no Google Maps</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer simple">
+    <div class="container">
+      <p>© 2026 Jardim França</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+

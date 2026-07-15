@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeria | Jardim França</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-wrap">
+      <a class="logo" href="index.html">Jardim <span>França</span></a>
+      <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="index.html">Home</a>
+        <a href="about.html">Sobre</a>
+        <a href="spaces.html">Espaços</a>
+        <a href="services.html">Serviços</a>
+        <a href="gallery.html" class="active">Galeria</a>
+        <a href="booking.html">Reservas</a>
+        <a href="contact.html">Contactos</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <p class="eyebrow">Galeria</p>
+        <h1>Imagens que valorizam o espaço</h1>
+        <p>Fotos organizadas por categorias. No projeto final, estas imagens podem ser substituídas por fotografias reais.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar" aria-label="Filtros da galeria">
+          <button class="filter-btn active" type="button" data-filter="all">Todas</button>
+          <button class="filter-btn" type="button" data-filter="salao">Salão</button>
+          <button class="filter-btn" type="button" data-filter="jardim">Jardim</button>
+          <button class="filter-btn" type="button" data-filter="quartos">Quartos</button>
+          <button class="filter-btn" type="button" data-filter="eventos">Eventos</button>
+        </div>
+
+        <div class="gallery-grid">
+          <img data-category="salao" src="assets/images/gallery-salon-decorated.webp" alt="Salão decorado com mesas para casamento">
+          <img data-category="salao" src="assets/images/gallery-salon-reception.webp" alt="Salão de receção preparado para evento">
+          <img data-category="eventos" src="assets/images/gallery-garden-ceremony.webp" alt="Cerimónia no jardim com corredor floral">
+          <img data-category="eventos" src="assets/images/gallery-event-table.webp" alt="Mesa de evento com decoração verde e dourada">
+          <img data-category="jardim" src="assets/images/gallery-garden-lake.webp" alt="Jardim com lago e paisagismo">
+          <img data-category="quartos" src="assets/images/gallery-bridal-suite.webp" alt="Quarto elegante para noivos">
+          <img data-category="eventos" src="assets/images/gallery-evening-event.webp" alt="Evento exterior noturno com iluminação">
+          <img data-category="jardim" src="assets/images/gallery-garden-dinner.webp" alt="Jantar no jardim com luzes decorativas">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="Fechar imagem">×</button>
+    <img src="" alt="">
+  </div>
+
+  <footer class="footer simple">
+    <div class="container">
+      <p>© 2026 Jardim França</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+
+
+
